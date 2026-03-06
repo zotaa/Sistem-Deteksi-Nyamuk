@@ -1,0 +1,102 @@
+[11-May-2025 18:40:42 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:23
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(23): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 23
+[11-May-2025 18:40:42 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:23
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(23): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 23
+[11-May-2025 18:40:43 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:23
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(23): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 23
+[11-May-2025 18:40:43 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:23
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(23): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 23
+[11-May-2025 18:42:11 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:42:11 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:16 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:16 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:16 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:16 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:43:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:48:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:48:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'timestamp' in 'order clause' in C:\xampp\htdocs\TAJaun\getData.php:22
+Stack trace:
+#0 C:\xampp\htdocs\TAJaun\getData.php(22): mysqli->query('SELECT * FROM d...')
+#1 {main}
+  thrown in C:\xampp\htdocs\TAJaun\getData.php on line 22
+[11-May-2025 18:55:38 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:55:38 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:55:38 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:55:38 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:55:41 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:55:41 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:55:47 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:55:47 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:55:50 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:55:50 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:55:57 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:55:57 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:58:34 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:58:34 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:58:34 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:58:34 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:58:37 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:58:37 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:58:39 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:58:39 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status
+[11-May-2025 18:59:03 Europe/Berlin] Connected to database: tajaun
+[11-May-2025 18:59:03 Europe/Berlin] Columns in datasetnyamuk: id, timestamp, jumlah, suhu, kelembapan, co2, status

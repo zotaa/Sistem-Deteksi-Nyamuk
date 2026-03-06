@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Deteksi Nyamuk - Realtime DB</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafb;
+        }
+        
+        .stat-card {
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chart-container {
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="gradient-bg header-image text-white relative border-b border-gray-200 mb-4">
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-white">Dashboard Deteksi Nyamuk</h1>
+                    <p class="mt-2 text-gray-300">Monitoring intensitas nyamuk dan kondisi lingkungan secara real-time</p>
+                </div>
+                <a href="index.html" class="inline-flex items-center px-4 py-2 border border-white text-sm font-medium rounded-md text-white hover:bg-white hover:text-gray-900 transition duration-150">
+          Kembali ke Beranda
+        </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-8">
+            <div class="stat-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Total Deteksi Hari Ini</h3>
+                    <span class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </span>
+                </div>
+                <p class="text-3xl font-bold text-gray-900 animate-pulse" id="todayCount">-</p>
+                <p class="text-sm text-gray-600 mt-2">Jumlah deteksi nyamuk</p>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Suhu</h3>
+                    <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+            <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </span>
+                </div>
+                <p class="text-3xl font-bold text-gray-900 animate-pulse" id="currentTemp">-°C</p>
+                <p class="text-sm text-gray-600 mt-2">Update terakhir</p>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Kelembapan</h3>
+                    <span class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </span>
+                </div>
+                <p class="text-3xl font-bold text-gray-900 animate-pulse" id="currentHumidity">-%</p>
+                <p class="text-sm text-gray-600 mt-2">Update terakhir</p>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Kualitas Udara</h3>
+                    <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </span>
+                </div>
+                <p class="text-3xl font-bold text-gray-900 animate-pulse" id="currentAir">- ppm</p>
+                <p class="text-sm text-gray-600 mt-2">CO₂ Level</p>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Level Suara</h3>
+                    <span class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center">
+            <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15.536a5 5 0 001.414 1.414m2.828-9.9a9 9 0 012.828-2.828"></path>
+            </svg>
+          </span>
+                </div>
+                <p class="text-3xl font-bold text-gray-900 animate-pulse" id="currentSound">- dB</p>
+                <p class="text-sm text-gray-600 mt-2">Update terakhir</p>
+            </div>
+        </div>
+
+        <!-- ML Prediction Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Overall ML Analysis -->
+            <div class="chart-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-900 mb-6">Analisis ML - Keseluruhan Data</h2>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-sm font-medium text-gray-500">Probabilitas Kehadiran Nyamuk</h3>
+                            <span class="text-sm font-medium text-gray-900" id="overallMlProbabilityText">- %</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-purple-600 h-2.5 rounded-full transition-all duration-500" id="overallMlProbability" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 mb-4">Faktor-faktor</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Suhu</span>
+                                    <span class="text-sm font-medium text-gray-900" id="overallMlTempFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-red-500 h-1.5 rounded-full transition-all duration-500" id="overallMlTempBar"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Kelembapan</span>
+                                    <span class="text-sm font-medium text-gray-900" id="overallMlHumidityFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-500 h-1.5 rounded-full transition-all duration-500" id="overallMlHumidityBar"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Kualitas Udara</span>
+                                    <span class="text-sm font-medium text-gray-900" id="overallMlAirFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full transition-all duration-500" id="overallMlAirBar"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Waktu</span>
+                                    <span class="text-sm font-medium text-gray-900" id="overallMlTimeFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full transition-all duration-500" id="overallMlTimeBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-sm font-medium text-gray-500 mb-2">Tingkat Risiko</h3>
+                        <p id="overallRiskLevel" class="text-lg font-semibold">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's ML Analysis -->
+            <div class="chart-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-900 mb-6">Analisis ML - Hari Ini</h2>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-sm font-medium text-gray-500">Probabilitas Kehadiran Nyamuk</h3>
+                            <span class="text-sm font-medium text-gray-900" id="todayMlProbabilityText">- %</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-purple-600 h-2.5 rounded-full transition-all duration-500" id="todayMlProbability" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 mb-4">Faktor-faktor</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Suhu</span>
+                                    <span class="text-sm font-medium text-gray-900" id="todayMlTempFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-red-500 h-1.5 rounded-full transition-all duration-500" id="todayMlTempBar"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Kelembapan</span>
+                                    <span class="text-sm font-medium text-gray-900" id="todayMlHumidityFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-500 h-1.5 rounded-full transition-all duration-500" id="todayMlHumidityBar"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Kualitas Udara</span>
+                                    <span class="text-sm font-medium text-gray-900" id="todayMlAirFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full transition-all duration-500" id="todayMlAirBar"></div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Waktu</span>
+                                    <span class="text-sm font-medium text-gray-900" id="todayMlTimeFactor">-</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full transition-all duration-500" id="todayMlTimeBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-sm font-medium text-gray-500 mb-2">Tingkat Risiko</h3>
+                        <p id="todayRiskLevel" class="text-lg font-semibold">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Deteksi Chart -->
+            <div class="chart-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900">Tren Deteksi 24 Jam Terakhir</h2>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-gray-600"></span>
+                        <span class="text-sm text-gray-600">Jumlah Deteksi</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Environment Chart -->
+            <div class="chart-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900">Suhu & Kelembapan</h2>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="text-sm text-gray-600">Suhu</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                            <span class="text-sm text-gray-600">Kelembapan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="envChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Air Quality Chart -->
+            <div class="chart-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900">Kualitas Udara (CO₂)</h2>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        <span class="text-sm text-gray-600">PPM</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="airChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Sound Level Chart -->
+            <div class="chart-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900">Level Suara</h2>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="text-sm text-gray-600">dB</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="soundChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Data Table -->
+        <div class="chart-card bg-white rounded-xl shadow-sm border border-gray-100">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Data Deteksi Terbaru</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Waktu</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Level Suara</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Suhu</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelembapan</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CO₂</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="dataTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqjo5QpmD3VibuZFll5uL9TAma9uY2WFE",
+            authDomain: "tugas-paling-akhir.firebaseapp.com",
+            databaseURL: "https://tugas-paling-akhir-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "tugas-paling-akhir",
+            storageBucket: "tugas-paling-akhir.appspot.com",
+            messagingSenderId: "932402498387",
+            appId: "1:932402498387:web:b3788a182e5d934f62afa6",
+            measurementId: "G-N8GB715X3T"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        function parseCustomDateString(dateStr) {
+            // Contoh: "June 02, 2025 at 03:16:06 PM UTC+7"
+            const match = dateStr.match(/^([A-Za-z]+ \d{2}, \d{4}) at (\d{2}:\d{2}:\d{2}) ([AP]M) UTC([+-]\d+)/);
+            if (!match) return NaN;
+
+            const [_, datePart, timePart, ampm, offset] = match;
+            const dateTimeStr = `${datePart} ${timePart} ${ampm}`;
+            const date = new Date(dateTimeStr);
+
+            const offsetHours = parseInt(offset, 10);
+            date.setHours(date.getHours() - offsetHours);
+
+            return date.getTime();
+        }
+
+        function calculateMLPrediction(temp, humidity, co2, hour, detectionRate = 0) {
+            let tempFactor = (temp >= 25 && temp <= 30) ? 0.25 :
+                (temp >= 20 && temp < 25 || (temp > 30 && temp <= 35)) ? 0.15 : 0.05;
+            let humidityFactor = (humidity >= 70 && humidity <= 85) ? 0.25 :
+                (humidity > 85) ? 0.2 :
+                (humidity >= 60 && humidity < 70) ? 0.15 : 0.05;
+            let airFactor = (co2 >= 500) ? 0.2 : (co2 >= 300) ? 0.15 : 0.05;
+            let timeFactor = ((hour >= 17 && hour <= 20) || (hour >= 4 && hour <= 7)) ? 0.15 :
+                (hour >= 21 || hour <= 3) ? 0.1 : 0.05;
+            let detectionFactor = detectionRate * 0.15;
+
+            let probability = tempFactor + humidityFactor + airFactor + timeFactor + detectionFactor;
+            return {
+                probability: Math.min(probability, 1),
+                factors: {
+                    tempFactor,
+                    humidityFactor,
+                    airFactor,
+                    timeFactor,
+                    detectionFactor
+                }
+            };
+        }
+
+        function updateStats(data) {
+            const values = Object.values(data);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const todayCount = values.filter(d => d.timestamp >= today.getTime() && d.status === 'ada').length;
+            document.getElementById('todayCount').textContent = todayCount;
+
+            if (values.length > 0) {
+                const last = values.reduce((a, b) => a.timestamp > b.timestamp ? a : b);
+                document.getElementById('currentTemp').textContent = last.temperature.toFixed(1) + '°C';
+                document.getElementById('currentHumidity').textContent = last.humidity.toFixed(1) + '%';
+                document.getElementById('currentAir').textContent = last.co2.toFixed(0) + ' ppm';
+                document.getElementById('currentSound').textContent = last.sound.toFixed(1) + ' dB';
+            }
+        }
+
+        function updateMLAnalysis(data) {
+            const values = Object.values(data);
+            if (values.length === 0) return;
+
+            let sumProb = 0;
+            let count = 0;
+            let factorSums = {
+                tempFactor: 0,
+                humidityFactor: 0,
+                airFactor: 0,
+                timeFactor: 0,
+                detectionFactor: 0
+            };
+
+            values.forEach(d => {
+                const hour = new Date(d.timestamp).getHours();
+                const ml = calculateMLPrediction(d.temperature, d.humidity, d.co2, hour, d.count);
+                sumProb += ml.probability;
+                count++;
+                for (const key in ml.factors) factorSums[key] += ml.factors[key];
+            });
+
+            const avgProb = sumProb / count;
+            const avgFactors = {};
+            Object.keys(factorSums).forEach(k => avgFactors[k] = factorSums[k] / count);
+
+            document.getElementById('overallMlProbabilityText').textContent = (avgProb * 100).toFixed(1) + ' %';
+            document.getElementById('overallMlProbability').style.width = (avgProb * 100) + '%';
+
+            document.getElementById('overallMlTempFactor').textContent = avgFactors.tempFactor.toFixed(2);
+            document.getElementById('overallMlHumidityFactor').textContent = avgFactors.humidityFactor.toFixed(2);
+            document.getElementById('overallMlAirFactor').textContent = avgFactors.airFactor.toFixed(2);
+            document.getElementById('overallMlTimeFactor').textContent = avgFactors.timeFactor.toFixed(2);
+
+            document.getElementById('overallMlTempBar').style.width = (avgFactors.tempFactor * 100) + '%';
+            document.getElementById('overallMlHumidityBar').style.width = (avgFactors.humidityFactor * 100) + '%';
+            document.getElementById('overallMlAirBar').style.width = (avgFactors.airFactor * 100) + '%';
+            document.getElementById('overallMlTimeBar').style.width = (avgFactors.timeFactor * 100) + '%';
+
+            const riskText = avgProb > 0.7 ? 'Tinggi' : avgProb > 0.4 ? 'Sedang' : 'Rendah';
+            document.getElementById('overallRiskLevel').textContent = riskText;
+        }
+
+        function updateTodayMLAnalysis(data) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const todayData = Object.values(data).filter(d => {
+                const date = new Date(d.timestamp);
+                return date >= today;
+            });
+
+            if (todayData.length === 0) return;
+
+            let sumProb = 0;
+            let count = 0;
+            let factorSums = {
+                tempFactor: 0,
+                humidityFactor: 0,
+                airFactor: 0,
+                timeFactor: 0,
+                detectionFactor: 0
+            };
+
+            todayData.forEach(d => {
+                const hour = new Date(d.timestamp).getHours();
+                const ml = calculateMLPrediction(d.temperature, d.humidity, d.co2, hour, d.count);
+                sumProb += ml.probability;
+                count++;
+                for (const key in ml.factors) factorSums[key] += ml.factors[key];
+            });
+
+            const avgProb = sumProb / count;
+            const avgFactors = {};
+            Object.keys(factorSums).forEach(k => avgFactors[k] = factorSums[k] / count);
+
+            document.getElementById('todayMlProbabilityText').textContent = (avgProb * 100).toFixed(1) + ' %';
+            document.getElementById('todayMlProbability').style.width = (avgProb * 100) + '%';
+
+            document.getElementById('todayMlTempFactor').textContent = avgFactors.tempFactor.toFixed(2);
+            document.getElementById('todayMlHumidityFactor').textContent = avgFactors.humidityFactor.toFixed(2);
+            document.getElementById('todayMlAirFactor').textContent = avgFactors.airFactor.toFixed(2);
+            document.getElementById('todayMlTimeFactor').textContent = avgFactors.timeFactor.toFixed(2);
+
+            document.getElementById('todayMlTempBar').style.width = (avgFactors.tempFactor * 100) + '%';
+            document.getElementById('todayMlHumidityBar').style.width = (avgFactors.humidityFactor * 100) + '%';
+            document.getElementById('todayMlAirBar').style.width = (avgFactors.airFactor * 100) + '%';
+            document.getElementById('todayMlTimeBar').style.width = (avgFactors.timeFactor * 100) + '%';
+
+            const riskText = avgProb > 0.7 ? 'Tinggi' : avgProb > 0.4 ? 'Sedang' : 'Rendah';
+            document.getElementById('todayRiskLevel').textContent = riskText;
+        }
+
+        function updateTable(data) {
+            const tbody = document.getElementById('dataTable');
+            tbody.innerHTML = '';
+            const sorted = Object.values(data).sort((a, b) => b.timestamp - a.timestamp);
+
+            sorted.forEach(d => {
+                const date = new Date(d.timestamp);
+                const formattedDate = date.toLocaleString('id-ID', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                });
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${formattedDate}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${d.sound.toFixed(1)}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${d.temperature.toFixed(1)}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${d.humidity.toFixed(1)}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${d.co2.toFixed(0)}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${d.status}</td>
+        `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function listenRealtimeData() {
+            db.ref('/').limitToLast(100).on('value', snapshot => {
+                const rawData = snapshot.val();
+                const data = {};
+                if (!rawData) return;
+
+                Object.keys(rawData).forEach(key => {
+                    const d = rawData[key]['suarabesar'];
+                    if (d && d.sensor_suara !== undefined && d.waktu) {
+                        const waktuMs = parseCustomDateString(d.waktu);
+                        if (!isNaN(waktuMs)) {
+                            data[key] = {
+                                timestamp: waktuMs,
+                                sound: parseFloat(d.sensor_suara),
+                                temperature: parseFloat(d.sensor_suhu),
+                                humidity: parseFloat(d.sensor_kelembapan),
+                                co2: parseFloat(d.sensor_gas),
+                                status: d.deteksi_nyamuk,
+                                count: d.deteksi_nyamuk === "ada" ? 1 : 0,
+                            };
+                        }
+                    }
+                });
+
+                updateStats(data);
+                updateTable(data);
+                updateMLAnalysis(data);
+                initializeCharts(data); // dari charts.js
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            listenRealtimeData();
+
+            function listenRealtimeData() {
+                db.ref('/').limitToLast(100).on('value', snapshot => {
+                    const rawData = snapshot.val();
+                    const data = {};
+                    if (!rawData) return;
+
+                    Object.keys(rawData).forEach(key => {
+                        const d = rawData[key]['suarabesar'];
+                        if (d && d.sensor_suara !== undefined && d.waktu) {
+                            const waktuMs = parseCustomDateString(d.waktu);
+                            if (!isNaN(waktuMs)) {
+                                data[key] = {
+                                    timestamp: waktuMs,
+                                    sound: parseFloat(d.sensor_suara),
+                                    temperature: parseFloat(d.sensor_suhu),
+                                    humidity: parseFloat(d.sensor_kelembapan),
+                                    co2: parseFloat(d.sensor_gas),
+                                    status: d.deteksi_nyamuk,
+                                    count: d.deteksi_nyamuk === "ada" ? 1 : 0,
+                                };
+                            }
+                        }
+                    });
+
+                    updateStats(data);
+                    updateTable(data);
+                    updateMLAnalysis(data);
+                    updateTodayMLAnalysis(data); // ✅ Tambahkan ini DI SINI
+                    initializeCharts(data); // dari charts.js
+                });
+            }
+        });
+        s
+    </script>
+
+
+    <script src="js/utils.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+
+</html>
