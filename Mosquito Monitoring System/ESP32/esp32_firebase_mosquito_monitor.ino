@@ -6,8 +6,8 @@
 #include <WiFiUdp.h>
 
 // === Konfigurasi WiFi & Firebase ===
-#define WIFI_SSID       "Zota"
-#define WIFI_PASSWORD   "hxhxhx71"
+#define WIFI_SSID       "Test"
+#define WIFI_PASSWORD   "tess123"
 #define DATABASE_URL    "https://tugas-akhir-zaman-19c49-default-rtdb.asia-southeast1.firebasedatabase.app"
 #define DATABASE_SECRET "xAf0rd4PU0B4ZIxeiiZlZY2s1PZMxr12gHOWbkye"
 
