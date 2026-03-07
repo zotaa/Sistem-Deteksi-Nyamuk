@@ -8,8 +8,8 @@
 // === Konfigurasi WiFi & Firebase ===
 #define WIFI_SSID       "Test"
 #define WIFI_PASSWORD   "tess123"
-#define DATABASE_URL    "https://tugas-akhir-zaman-19c49-default-rtdb.asia-southeast1.firebasedatabase.app"
-#define DATABASE_SECRET "xAf0rd4PU0B4ZIxeiiZlZY2s1PZMxr12gHOWbkye"
+#define DATABASE_URL    "https://---------default-rtdb.asia-southeast1.firebasedatabase.app"
+#define DATABASE_SECRET "xAf0rd4PU0B4ZIxei---------"
 
 // === Pin dan Sensor ===
 #define SOUND_SENSOR_PIN 32
