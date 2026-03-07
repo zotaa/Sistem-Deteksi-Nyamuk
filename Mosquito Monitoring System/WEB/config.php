@@ -3,7 +3,7 @@
 $servername = "localhost";
 $username = "root"; // username default untuk XAMPP
 $password = "";     // password default untuk XAMPP
-$dbname = "tajaun"; // nama database
+$dbname = "----"; // nama database
 
 // Membuat koneksi
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -12,4 +12,5 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Koneksi gagal: " . $conn->connect_error);
 }
+
 ?>
