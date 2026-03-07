@@ -4,11 +4,11 @@ import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstat
 
 // Konfigurasi Firebase
 const firebaseConfig = {
-  apiKey: "xAf0rd4PU0B4ZIxeiiZlZY2s1PZMxr12gHOWbkye",
-  authDomain: "tugas-akhir-zaman-19c49.firebaseapp.com",
-  databaseURL: "https://tugas-akhir-zaman-19c49-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "tugas-akhir-zaman-19c49",
-  storageBucket: "tugas-akhir-zaman-19c49.appspot.com"
+  apiKey: "xAf0rd4PU0B4ZIxe---------",
+  authDomain: "------------.firebaseapp.com",
+  databaseURL: "https://------default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "-------19c49",
+  storageBucket: "--------19c49.appspot.com"
 };
 
 // Inisialisasi Firebase
@@ -38,3 +38,4 @@ onValue(latestDataRef, (snapshot) => {
     dataContainer.innerHTML = html;
   });
 });
+
